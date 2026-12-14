@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="analyst-dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>Soukarr · Marketplace</title>
+    <link rel="icon" type="image/svg+xml" href="/soukarr.svg">
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to catalogue</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="/" aria-label="Soukarr home">
+                <img class="brand-logo" src="/soukarr.svg" width="44" height="44" alt="Soukarr logo">
+                Soukarr
+            </a>
+            <div id="theme-control" class="theme-control" hidden>
+                <label for="theme">Theme</label>
+                <select id="theme"></select>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="shell" tabindex="-1">
+        <section class="hero" aria-labelledby="heading">
+            <div class="hero-content">
+                <h1 id="heading">Browser extensions</h1>
+                <p id="subtitle">Browse and install extensions for Firefox-compatible browsers.</p>
+            </div>
+            <label class="search">
+                <span class="search-icon" aria-hidden="true"></span>
+                <span id="search-label" class="visually-hidden">Search extensions</span>
+                <input id="search" type="search" placeholder="Search extensions" autocomplete="off">
+            </label>
+        </section>
+
+        <section class="catalogue" aria-label="Catalogue">
+            <div class="toolbar">
+                <p id="count" class="extension-count" role="status" aria-atomic="true">Loading catalogue…</p>
+                <div class="filters">
+                    <label>Source <select id="source"><option value="">All sources</option></select></label>
+                    <label>Sort
+                        <select id="sort">
+                            <option value="ascending">Name A–Z</option>
+                            <option value="descending">Name Z–A</option>
+                            <option value="recent">Recently published</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <p id="warning" class="notice" role="status" hidden></p>
+            <div id="grid" class="grid"></div>
+            <div id="empty" class="empty" hidden>
+                <h2 id="empty-title"></h2>
+                <p id="empty-description"></p>
+                <button id="reset" type="button" hidden>Reset filters</button>
+                <button id="retry" type="button" hidden>Try again</button>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="details" aria-labelledby="details-name">
+        <div class="dialog-header">
+            <h2 id="details-name"></h2>
+            <form method="dialog">
+                <button type="submit" class="close-button" aria-label="Close details" autofocus>×</button>
+            </form>
+        </div>
+        <p id="details-description" class="description"></p>
+        <p id="details-compatibility" class="notice" hidden>No Gecko ID declared. Permanent installation and automatic updates may be limited.</p>
+        <dl id="details-meta"></dl>
+        <div id="details-install" class="dialog-actions"></div>
+        <p id="copy-status" class="copy-status" role="status"></p>
+    </dialog>
+    <noscript><p class="shell">JavaScript is required to load the catalogue.</p></noscript>
+</body>
+</html>

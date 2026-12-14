@@ -1,0 +1,29 @@
+# Private key material and certificate generation files
+*.key
+*.pem
+*.p12
+*.pfx
+*.csr
+*.srl
+
+# Generated public and private extension storage
+/data/
+
+# Local IDE settings and script caches
+/.idea/
+__pycache__/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Go synchronization service build and test output
+/sync/sync
+/sync/sync.exe
+/sync/*.test
+/sync/*.out
+/sync/*.coverprofile
+
+
+certs/

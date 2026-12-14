@@ -1,0 +1,15 @@
+**
+!sync/go.mod
+!sync/go.sum
+!sync/*.go
+!sync/internal/**/*.go
+!sync/cmd/serve/*.go
+!nginx/default.conf
+!nginx/nginx.conf
+!www/index.html
+!www/app.js
+!www/theme.js
+!www/style.css
+!www/soukarr.svg
+**/.*
+**/.*/**

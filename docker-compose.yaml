@@ -1,0 +1,29 @@
+services:
+  soukarr:
+    build: .
+    env_file:
+      - path: .env
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, KILL, SETGID, SETUID]
+    security_opt: ["no-new-privileges:true"]
+    shm_size: 1g
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=1152m,mode=0700,uid=10001,gid=10001
+    stop_grace_period: 30s
+    ports:
+      - "443:443"
+    volumes:
+      - type: bind
+        source: ./certs/server.crt
+        target: /etc/nginx/certs/server.crt
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./certs/server.key
+        target: /etc/nginx/certs/server.key
+        read_only: true
+        bind:
+          create_host_path: false

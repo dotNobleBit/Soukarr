@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T10:00:00Z",
+  "extensions": [
+    {
+      "id": "atlas@demo",
+      "name": "Atlas Notes",
+      "description": "Save research notes without leaving the page.",
+      "version": "1.3.0",
+      "author": "Example Studio",
+      "source": { "name": "research", "type": "GITHUB" },
+      "icon": null,
+      "download": null,
+      "published_at": "2026-12-04T15:30:00Z"
+    },
+    {
+      "id": "ember@demo",
+      "name": "Ember Tabs",
+      "description": "Group open tabs into workspaces.",
+      "version": "2.0.1",
+      "source": { "name": "research", "type": "GITLAB" },
+      "icon": "/assets/missing-demo-icon.png",
+      "published_at": "2026-12-08T11:00:00Z"
+    },
+    {
+      "id": "folio@demo",
+      "name": "Folio Reader",
+      "description": "Read long articles in a focused layout.",
+      "author": "Demo Tools",
+      "source": { "name": "reading", "type": "HTTP" },
+      "download": null
+    }
+  ]
+}
